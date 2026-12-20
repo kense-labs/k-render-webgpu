@@ -1,4 +1,4 @@
-namespace core;
+namespace render_webgpu_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace render_webgpu;
 
 import std;
-import .internal.core;
+import .internal.render_webgpu_core;
 
 struct WebGpuRequest {
     adapter_bind_groups: i64  = 4,
@@ -38,7 +38,7 @@ fn request_device(req: WebGpuRequest&) -> WebGpuDevice {
     if req.req_tex_dim <= 0 || req.req_tex_dim > req.adapter_tex_dim {
         return WebGpuDevice { ok: false, rc: 3, .. };
     }
-    if !core::aligned_uniform_limit(req.uniform_bytes) {
+    if !render_webgpu_core::aligned_uniform_limit(req.uniform_bytes) {
         return WebGpuDevice { ok: false, rc: 4, .. };
     }
     return WebGpuDevice { ok: true, rc: 0, bind_groups: req.req_bind_groups, tex_dim: req.req_tex_dim };
