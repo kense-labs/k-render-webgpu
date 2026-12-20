@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `8a846d29094ee1bfc45121805fc27eb97b96385c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c4c06d6672c909e7a89deb64d59fc151ae721087`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K WebGPU 设备限额协商器，校验 maxBindGroups(<=4)、maxTextureDimension2D 与适配器能力上限不越界。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 1 个，为假的有 11 个。
 - 输入边界为绑定组数(1..6)、请求纹理尺寸与适配器上限共 24 组 WebGPU 协商验证。
