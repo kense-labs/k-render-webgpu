@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K WebGPU 设备限额协商器，校验 maxBindGroups(<=4)、maxTextureDimension2D 与适配器能力上限不越界。",
+  "domain": "绑定组数(1..6)、请求纹理尺寸与适配器上限共 24 组 WebGPU 协商验证。",
+  "mutant": [
+    "    if req.req_bind_groups <= 0 || req.req_bind_groups > req.adapter_bind_groups {",
+    "    if req.req_bind_groups <= 0 || req.req_bind_groups > req.adapter_bind_groups + 2 {"
+  ]
+}
