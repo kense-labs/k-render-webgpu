@@ -1,6 +1,6 @@
 package {
     name = "render_webgpu"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1464 K 网页图形后端 (图形与媒体 / 渲染与后端)"
