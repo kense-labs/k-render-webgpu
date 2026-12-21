@@ -19,7 +19,7 @@ struct WebGpuDevice {
     tex_dim:     i64  = 0,
 }
 
-fn webgpu_diagnostic(rc: i64) -> const u8[:] {
+inline fn webgpu_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "adapter_lost"; }
     if rc == 2 { return "bind_group_limit_exceeded"; }
@@ -28,7 +28,7 @@ fn webgpu_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn request_device(req: WebGpuRequest&) -> WebGpuDevice {
+inline fn request_device(req: WebGpuRequest&) -> WebGpuDevice {
     if req.adapter_lost {
         return WebGpuDevice { ok: false, rc: 1, .. };
     }
